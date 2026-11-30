@@ -1,3 +1,20 @@
+# Snake Fighting · 贪吃蛇对战
+
+## Android 下载
+
+从 [GitHub Releases](https://github.com/xuyuanbao666/snake-fighting/releases/latest) 下载已发布的 Android APK。发布页与开发分支构建记录分开管理。
+
+## 开发环境与检查
+
+使用 Node.js 22.11.0 或更新版本。在仓库根目录安装锁定的依赖并运行检查：
+
+```sh
+npm ci
+npm run lint
+npx tsc --noEmit
+npm test -- --runInBand
+```
+
 This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started

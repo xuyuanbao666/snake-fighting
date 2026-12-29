@@ -249,8 +249,9 @@ export class AISnake {
   }
 }
 
+const AI_NAMES = ['猎手', '拦截者', '围堵者', '抢食者', '暗影', '幽灵', '毒蛇', '闪电', '狂暴', '暗夜'];
+
 export function createAISnakes(count: number, config: AIConfig): AISnake[] {
-  const names = ['猎手', '拦截者', '围堵者', '抢食者', '暗影'];
   const snakes: AISnake[] = [];
   for (let i = 0; i < count; i++) {
     const angle = (i / count) * Math.PI * 2;
@@ -258,18 +259,17 @@ export function createAISnakes(count: number, config: AIConfig): AISnake[] {
     const x = GRID_SIZE / 2 + Math.cos(angle) * dist;
     const y = GRID_SIZE / 2 + Math.sin(angle) * dist;
     const aggression = i < 3 ? 0.6 + Math.random() * 0.3 : 0.2 + Math.random() * 0.3;
-    snakes.push(new AISnake(names[i] || `AI${i}`, AI_COLORS[i % AI_COLORS.length], x, y, { ...config, aggression }));
+    snakes.push(new AISnake(AI_NAMES[i] || `AI${i}`, AI_COLORS[i % AI_COLORS.length], x, y, { ...config, aggression }));
   }
   return snakes;
 }
 
 export function spawnSingleAI(config: AIConfig, index: number, avoidX: number, avoidY: number): AISnake {
-  const names = ['猎手', '拦截者', '围堵者', '抢食者', '暗影', '幽灵', '毒蛇', '闪电', '狂暴', '暗夜'];
   let x: number, y: number;
   do {
     x = 5 + Math.random() * (GRID_SIZE - 10);
     y = 5 + Math.random() * (GRID_SIZE - 10);
   } while (Math.abs(x - avoidX) < 15 && Math.abs(y - avoidY) < 15);
   const aggression = index < 3 ? 0.6 + Math.random() * 0.3 : 0.2 + Math.random() * 0.3;
-  return new AISnake(names[index % names.length], AI_COLORS[index % AI_COLORS.length], x, y, { ...config, aggression });
+  return new AISnake(AI_NAMES[index % AI_NAMES.length], AI_COLORS[index % AI_COLORS.length], x, y, { ...config, aggression });
 }

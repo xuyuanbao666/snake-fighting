@@ -1,3 +1,4 @@
+export const ENDLESS_AI_COUNT = 10;
 export const GRID_SIZE = 100;
 export const CELL_SIZE = 16;
 export const VIEWPORT_CELLS = 20;

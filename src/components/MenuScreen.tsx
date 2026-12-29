@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, StyleSheet, Dimensions } from 'react-nati
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../store';
 import { setPlaying, resetGame, setTheme, setDifficulty, setGameMode, toggleOrientation, Difficulty, DIFFICULTY_CONFIG } from '../store/gameSlice';
-import { Theme, THEME_COLORS } from '../utils/constants';
+import { Theme, THEME_COLORS, ENDLESS_AI_COUNT } from '../utils/constants';
 import { LeaderboardScreen } from './LeaderboardScreen';
 
 const { width: screenWidth } = Dimensions.get('window');
@@ -111,7 +111,7 @@ export const MenuScreen: React.FC = () => {
       {gameMode === 'endless' && (
         <View style={styles.endlessInfo}>
           <Text style={styles.endlessText}>🎯 蛇撞墙会穿越到对面</Text>
-          <Text style={styles.endlessText}>🤖 5个AI对手</Text>
+          <Text style={styles.endlessText}>🤖 {ENDLESS_AI_COUNT}个AI对手</Text>
           <Text style={styles.endlessText}>📈 看你能得多少分！</Text>
         </View>
       )}

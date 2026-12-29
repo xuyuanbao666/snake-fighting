@@ -19,7 +19,7 @@ import { Food } from '../engine/Food';
 import { Collision } from '../engine/Collision';
 import { GameLoop } from '../engine/GameLoop';
 import { TrapManager, PoisonFog, ActiveBuff, BUFF_CONFIG, getRandomBuff } from '../engine/Hazard';
-import { FoodType, FOOD_CONFIG, THEME_COLORS, GRID_SIZE } from '../utils/constants';
+import { FoodType, FOOD_CONFIG, THEME_COLORS, GRID_SIZE, ENDLESS_AI_COUNT } from '../utils/constants';
 import { soundManager } from '../utils/sound';
 import { Storage } from '../utils/storage';
 import { GameRenderer } from './GameRenderer';
@@ -196,7 +196,7 @@ export const GameCanvas: React.FC = () => {
       }
     }
 
-    // Endless mode: respawn dead AI to maintain 10
+    // Endless mode: respawn eliminated opponents
     if (gameMode === 'endless') {
       const deadAIs = aiSnakesRef.current.filter(a => !a.alive);
       for (const dead of deadAIs) {
@@ -304,7 +304,7 @@ export const GameCanvas: React.FC = () => {
       snakeRef.current = new Snake();
       snakeRef.current.speed = diffConfig.playerSpeed;
       baseSpeedRef.current = diffConfig.playerSpeed;
-      const aiCount = gameMode === 'endless' ? 10 : diffConfig.aiCount;
+      const aiCount = gameMode === 'endless' ? ENDLESS_AI_COUNT : diffConfig.aiCount;
       const aiConfig = gameMode === 'endless'
         ? { speed: diffConfig.aiSpeed * 1.3, intelligence: Math.min(1, diffConfig.aiIntelligence + 0.3) }
         : { speed: diffConfig.aiSpeed, intelligence: diffConfig.aiIntelligence };

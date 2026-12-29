@@ -2,6 +2,13 @@
 
 用浮动摇杆控制小蛇，抢食物、躲开对手，挑战自己的最高分。大厅可切换草地、沙滩、冰雪和太空主题。
 
+<p align="center">
+  <img src="docs/lobby.webp" width="31%" alt="经典模式大厅与难度选择">
+  <img src="docs/playing.webp" width="31%" alt="开局后的摇杆区域、长度排名及小地图">
+</p>
+
+[Android 14 模拟器实录](https://github.com/xuyuanbao666/snake-fighting/actions/runs/52450334699) · 从大厅点击「开始游戏」进入经典模式。
+
 ## 怎么玩
 
 1. 选择模式后点击「开始游戏」。按住画面并拖动摇杆改变方向，右上角可以暂停。

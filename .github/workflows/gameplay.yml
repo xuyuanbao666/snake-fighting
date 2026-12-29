@@ -1,0 +1,70 @@
+name: Android gameplay screenshot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gameplay.yml']
+permissions:
+  contents: read
+
+jobs:
+  assemble:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Install Android SDK components
+        shell: bash
+        run: |
+          sdk="${ANDROID_HOME:?}"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$manager" ]]; then
+            manager="$(find "$sdk/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+          fi
+          "$manager" "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+      - name: Assemble Android APK without publishing
+        working-directory: android
+        run: bash gradlew --no-daemon :app:assembleRelease
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Launch and play on a clean emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          script: |
+            adb install android/app/build/outputs/apk/release/app-release.apk
+            adb shell am start -W -n com.snakefighting/.MainActivity
+            sleep 8
+            adb exec-out screencap -p > menu.png
+            adb shell uiautomator dump /sdcard/menu.xml
+            adb pull /sdcard/menu.xml menu.xml
+            python3 .github/start-game.py
+            sleep 1
+            adb shell pidof com.snakefighting
+            adb exec-out screencap -p > playing.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: snake-android
+          path: |
+            menu.png
+            playing.png
+          retention-days: 14
+          if-no-files-found: warn

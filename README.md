@@ -1,5 +1,18 @@
 # Snake Fighting · 贪吃蛇对战
 
+用浮动摇杆控制小蛇，抢食物、躲开对手，挑战自己的最高分。大厅可切换草地、沙滩、冰雪和太空主题。
+
+## 怎么玩
+
+1. 选择模式后点击「开始游戏」。按住画面并拖动摇杆改变方向，右上角可以暂停。
+2. 吃星星、苹果、钻石分别得 10、30、50 分，蛇身分别增长 1、3、5 节。
+3. 避开对手的身体。让对手撞上你的蛇身可以获取增益。对手会重新入场，击倒一条蛇后对局继续。
+
+| 模式 | 碰到边界 | 对手与目标 |
+| --- | --- | --- |
+| 经典 | 撞墙结束本局 | 在大厅选择难度，尽量存活并得分 |
+| 无尽 | 从对侧出现 | 与 5 个 AI 对手同场，挑战最高分 |
+
 ## Android 下载
 
 从 [GitHub Releases](https://github.com/xuyuanbao666/snake-fighting/releases/latest) 下载已发布的 Android APK。发布页与开发分支构建记录分开管理。
@@ -15,100 +28,8 @@ npx tsc --noEmit
 npm test -- --runInBand
 ```
 
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+## 本地调试
 
-# Getting Started
+按 [React Native 环境指南](https://reactnative.dev/docs/set-up-your-environment) 配好 Android SDK 和模拟器，或连接开启 USB 调试的设备。在两个终端分别运行 `npm start` 和 `npm run android`。
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
-
-## Step 1: Start Metro
-
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
-
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+游戏循环与摇杆在 [GameCanvas](src/components/GameCanvas.tsx)，[引擎](src/engine/) 负责移动、碰撞和渲染，[食物配置](src/utils/constants.ts) 定义分值与增长量。

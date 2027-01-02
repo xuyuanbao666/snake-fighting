@@ -1,32 +1,31 @@
-# Snake Fighting · 贪吃蛇对战
+<h1 align="center">贪吃蛇对战 · Snake Fighting</h1>
 
-用浮动摇杆控制小蛇，抢食物、躲开对手，挑战自己的最高分。大厅可切换草地、沙滩、冰雪和太空主题。
+<p align="center">拖动摇杆抢食物，绕开对手的身体。经典模式守住边界，无尽模式与十条 AI 蛇同场竞技。</p>
 
 <p align="center">
-  <img src="docs/lobby.webp" width="31%" alt="经典模式大厅与难度选择">
-  <img src="docs/playing.webp" width="31%" alt="开局后的摇杆区域、长度排名及小地图">
+  <a href="https://github.com/xuyuanbao666/snake-fighting/releases/tag/v2.23.0">Android 下载</a> &nbsp;·&nbsp; <a href="https://github.com/xuyuanbao666/snake-fighting/actions/runs/52450334699">模拟器运行记录</a> &nbsp;·&nbsp; <a href="https://github.com/xuyuanbao666/snake-fighting/actions/workflows/checks.yml">自动检查</a> &nbsp;·&nbsp; <a href="README.en.md">English</a>
 </p>
 
-[Android 14 模拟器实录](https://github.com/xuyuanbao666/snake-fighting/actions/runs/52450334699) · 从大厅点击「开始游戏」进入经典模式。
+<p align="center">
+  <img src="docs/lobby.webp" width="35%" alt="经典模式大厅与难度选择"> &nbsp; <img src="docs/playing.webp" width="35%" alt="对战中的摇杆、实时排名与小地图">
+</p>
 
-## 怎么玩
+上图来自 Android 14 模拟器，左侧是大厅，右侧是经典模式开局。下载 [v2.23.0](https://github.com/xuyuanbao666/snake-fighting/releases/tag/v2.23.0) 中的 `app-release.apk` 可体验已发布版本。当前分支的实现与历史包可能不同。
 
-1. 选择模式后点击「开始游戏」。按住画面并拖动摇杆改变方向，右上角可以暂停。
-2. 吃星星、苹果、钻石分别得 10、30、50 分，蛇身分别增长 1、3、5 节。
-3. 避开对手的身体。让对手撞上你的蛇身可以获取增益。无尽模式中，出局的 AI 会重新入场。
+## 选模式，控制方向
 
-| 模式 | 碰到边界 | 对手与目标 |
+从大厅选择草地、沙滩、冰雪或太空主题，点击「开始游戏」。按住并拖动摇杆转向，右上角可暂停。避免撞上对手的身体，设法让对手撞上你来获得增益。
+
+| 模式 | 靠近边缘时 | 挑战 |
 | --- | --- | --- |
-| 经典 | 无护盾时撞墙结束本局 | 在大厅选择难度，尽量存活并得分 |
-| 无尽 | 从对侧出现 | 与 10 个 AI 对手同场，挑战最高分 |
+| 经典 | 没有护盾时撞墙结束 | 在大厅选难度，尽量多吃食物 |
+| 无尽 | 穿过边界从另一侧出现 | 场内有 10 个 AI 对手，出局后会重新加入 |
 
-## Android 下载
+星星得 10 分、长 1 节，苹果得 30 分、长 3 节，钻石得 50 分、长 5 节。分值与成长量都在 [食物配置](src/utils/constants.ts)。
 
-从 [GitHub Releases](https://github.com/xuyuanbao666/snake-fighting/releases/latest) 下载已发布的 Android APK。发布页与开发分支构建记录分开管理。
+## 在电脑上调试
 
-## 开发环境与检查
-
-使用 Node.js 22.11.0 或更新版本。在仓库根目录安装锁定的依赖并运行检查：
+使用 Node.js 22.11 或更新版本，按 [React Native 指南](https://reactnative.dev/docs/set-up-your-environment) 配置 Android SDK 和模拟器。以下检查在仓库根目录执行。
 
 ```sh
 npm ci
@@ -35,8 +34,4 @@ npx tsc --noEmit
 npm test -- --runInBand
 ```
 
-## 本地调试
-
-按 [React Native 环境指南](https://reactnative.dev/docs/set-up-your-environment) 配好 Android SDK 和模拟器，或连接开启 USB 调试的设备。在两个终端分别运行 `npm start` 和 `npm run android`。
-
-游戏循环与摇杆在 [GameCanvas](src/components/GameCanvas.tsx)，[引擎](src/engine/) 负责移动、碰撞和渲染，[食物配置](src/utils/constants.ts) 定义分值与增长量。
+在一个终端执行 `npm start`，另一个终端执行 `npm run android`。从 [GameCanvas](src/components/GameCanvas.tsx) 追踪摇杆事件，再看 [游戏循环](src/engine/GameLoop.ts)、[碰撞检测](src/engine/Collision.ts) 和 [电脑对手](src/engine/AISnake.ts)。
